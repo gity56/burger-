@@ -6,7 +6,7 @@ const Button = () => {
  
       <div className="comic-brutal-button-container -mt-12 justify">
         <div className="logo-container">
-            <img src="./market.png" className='logo-image' alt="logo" />
+            <img src="/IMG_5988.PNG" className='logo-image' alt="Famous Street" />
         </div>
         <button className="comic-brutal-button">
           <div className="button-inner">

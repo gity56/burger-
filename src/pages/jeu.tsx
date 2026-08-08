@@ -10,28 +10,34 @@ interface Prize {
 }
 
 const prizes: Prize[] = [
-  { name: 'Caprisun', probability: 98, color: '#FCD34D', rarity: '' },
-  { name: 'Krousty M', probability: 0.199, color: '#EF4444', rarity: '' },
-  { name: 'Crousti L', probability: 0.199, color: '#F97316', rarity: '' },
-  { name: 'Crousti Boursin', probability: 0.199, color: '#FB923C', rarity: '' },
-  { name: 'Canette', probability: 0.199, color: '#60A5FA', rarity: '' },
-  { name: 'Tiramisu', probability: 0.199, color: '#C084FC', rarity: '' },
-  { name: 'Nems au poulet', probability: 0.199, color: '#34D399', rarity: '' },
-  { name: 'Nems crevette', probability: 0.199, color: '#FBBF24', rarity: '' },
-  { name: 'Un an de Krousty', probability: 0.01, color: '#F59E0B', rarity: '' },
-  { name: 'Supplement sauce', probability: 0.2, color: '#F472B6', rarity: '' },
-  { name: 'Menu Krousty', probability: 0.199, color: '#10B981', rarity: '' },
-  { name: 'Tenders', probability: 0.199, color: '#818CF8', rarity: '' },
+  { name: 'Dessert', probability: 2 / 6, color: '#ff7a00', rarity: '' },
+  { name: 'Cheese burger', probability: 2 / 6, color: '#ffb000', rarity: '' },
+  { name: 'Hot dog', probability: 2 / 6, color: '#ff5a00', rarity: '' },
+  { name: 'Boisson', probability: 2 / 6, color: '#ff9500', rarity: '' },
+  { name: 'Capri-Sun', probability: 98, color: '#ff6a00', rarity: '' },
+  { name: 'Chicken Thaï', probability: 2 / 6, color: '#ffc400', rarity: '' },
+  { name: '1 an de Famous Street', probability: 2 / 6, color: '#ff4d00', rarity: '' },
 ];
 
-const referenceWheelColors = ['#ec1479', '#050505', '#28aeea', '#ffffff'];
+const referenceWheelColors = [
+  'linear-gradient(135deg, #ff4200 0%, #ff7900 52%, #ffad00 100%)',
+  'linear-gradient(135deg, #ffc928 0%, #ff9c00 48%, #ff6500 100%)',
+  'linear-gradient(135deg, #ff6a00 0%, #ff9300 48%, #ffd038 100%)',
+  'linear-gradient(135deg, #ff3d00 0%, #ff6800 48%, #ff9d00 100%)',
+];
 
 const GOOGLE_MAPS_URL = 'https://g.page/r/CcfZNj_s6Sy7EBM/review';
-const candyAssets = [
-  '/candy/lollipop.png',
-  '/candy/wrapped-candy.png',
-  '/candy/jelly-bean.png',
-  '/candy/bonbon.png',
+const foodDecorations = [
+  { icon: '🍔', label: 'burger' },
+  { icon: '🌭', label: 'hot dog' },
+  { icon: '🍟', label: 'frites' },
+  { icon: '🥤', label: 'boisson' },
+  { icon: '🍰', label: 'dessert' },
+  { icon: '🍗', label: 'chicken' },
+  { icon: '🥪', label: 'sandwich' },
+  { icon: '🍔', label: 'burger' },
+  { icon: '🌭', label: 'hot dog' },
+  { icon: '🍟', label: 'frites' },
 ];
 
 const ArcadeThreeField = () => {
@@ -65,10 +71,9 @@ const ArcadeThreeField = () => {
       const positions = new Float32Array(particleCount * 3);
       const colors = new Float32Array(particleCount * 3);
       const palette = [
-        new THREE.Color('#ec1479'),
-        new THREE.Color('#28aeea'),
-        new THREE.Color('#fcd34d'),
-        new THREE.Color('#ffffff')
+        new THREE.Color('#ff4d00'),
+        new THREE.Color('#ff8a00'),
+        new THREE.Color('#ffd23f')
       ];
 
       for (let i = 0; i < particleCount; i += 1) {
@@ -100,7 +105,7 @@ const ArcadeThreeField = () => {
       scene.add(particles);
 
       const ringGroup = new THREE.Group();
-      const ringColors = ['#ec1479', '#28aeea', '#fcd34d'];
+      const ringColors = ['#ff5a00', '#ffb000'];
       ringColors.forEach((color, index) => {
         const ring = new THREE.Mesh(
           new THREE.TorusGeometry(2.35 + index * 0.52, 0.012, 8, 120),
@@ -181,7 +186,7 @@ const SpinWheel = () => {
     const random = Math.random() * totalProbability;
     let cumulative = 0;
 
-    for (let prize of prizes) {
+    for (const prize of prizes) {
       cumulative += prize.probability;
       if (random <= cumulative) {
         return prize;
@@ -238,20 +243,15 @@ const SpinWheel = () => {
     <div className="game-page fixed inset-0 w-screen h-screen overflow-hidden">
       <div className="game-arcade-background" />
       <ArcadeThreeField />
-      <div className="candy-background" aria-hidden="true">
-        {Array.from({ length: 3 }, (_, index) => (
-          <img
-            key={index}
-            className={`candy-piece candy-piece-${(index % 4) + 1}`}
-            src={candyAssets[index % candyAssets.length]}
-            alt=""
-            style={{ '--candy-index': index } as CSSProperties}
-          />
-        ))}
-      </div>
-      <div className="crazy-smile-background" aria-hidden="true">
-        {['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'].map((glyph, index) => (
-          <span key={glyph} style={{ '--smile-index': index } as CSSProperties}>{glyph}</span>
+      <div className="food-background" aria-hidden="true">
+        {foodDecorations.map((food, index) => (
+          <span
+            key={`${food.label}-${index}`}
+            className={`food-piece food-piece-${(index % 5) + 1}`}
+            style={{ '--food-index': index } as CSSProperties}
+          >
+            {food.icon}
+          </span>
         ))}
       </div>
 
@@ -290,7 +290,7 @@ const SpinWheel = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
         >
-          <img src="/market-transparent.png" alt="Market Pizza" className="game-brand-logo mb-4" />
+          <img src="/IMG_5988.PNG" alt="Famous Street" className="game-brand-logo mb-4" />
           <p className='text-3xl'>Tournez la roue et tentez de gagner une délicieuse surprise&nbsp;!</p>
         </motion.header>
 
@@ -348,12 +348,12 @@ const SpinWheel = () => {
                   key={prize.name}
                   className="reference-spin-option"
                   style={{
-                    backgroundColor: referenceWheelColors[index % referenceWheelColors.length],
+                    background: referenceWheelColors[index % referenceWheelColors.length],
                     transform: `rotate(${(360 / prizes.length) * index + 45}deg)`,
                     clipPath: `polygon(0 0, ${wheelSliceSide}% 0, 100% 100%, 0 ${wheelSliceSide}%)`
                   }}
                 >
-                  <span style={{ color: index % referenceWheelColors.length === 3 ? '#050505' : '#ffffff' }}>
+                  <span className={prize.name.length > 14 ? 'long-prize-name' : undefined}>
                     {prize.name}
                   </span>
                 </div>
